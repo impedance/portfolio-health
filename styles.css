@@ -567,6 +567,7 @@ body {
 
 .allocation-segment {
   height: 100%;
+  flex-shrink: 0;
   transition: flex 0.3s;
 }
 

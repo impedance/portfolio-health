@@ -5,17 +5,21 @@ const SCENARIO_FILES = {
 };
 
 const STATUS_COPY = {
-  Healthy: "Portfolio is aligned with the current mandate. No material deviations are highlighted for committee attention.",
-  Watch: "Portfolio remains within mandate. Indicators require monitoring before the next investment committee.",
-  "Action Required": "One mandate limit requires immediate review. A focused discussion should be prepared for the next committee meeting."
+  "В норме": "Портфель соответствует текущему мандату. Существенных отклонений, требующих внимания комитета, не выявлено.",
+  "Внимание": "Портфель остаётся в рамках мандата. Показатели требуют мониторинга перед следующим инвестиционным комитетом.",
+  "Требует действий": "Одно из ограничений мандата требует немедленного пересмотра. Необходимо подготовить обсуждение для следующего заседания комитета.",
+  // English fallback
+  "Healthy": "Портфель соответствует текущему мандату. Существенных отклонений, требующих внимания комитета, не выявлено.",
+  "Watch": "Портфель остаётся в рамках мандата. Показатели требуют мониторинга перед следующим инвестиционным комитетом.",
+  "Action Required": "Одно из ограничений мандата требует немедленного пересмотра. Необходимо подготовить обсуждение для следующего заседания комитета."
 };
 
 const KPI_EXPLANATIONS = {
-  returnYtd: "Portfolio performance since the beginning of the year. Shown as a factual demo value, not as a forecast or guarantee.",
-  objective: "Reference objective used for discussion and monitoring. It is not a guarantee of future performance.",
-  liquidity: "Share of assets represented by cash, deposits and highly liquid instruments. Used to assess short-term flexibility and mandate discipline.",
-  riskLevel: "Executive-level risk label based on the selected demo scenario. Detailed risk models are outside MVP scope.",
-  mandateStatus: "Summary of soft warnings and hard breaches against the fictional demo mandate."
+  returnYtd: "Доходность портфеля с начала года. Представлено как фактическое демонстрационное значение, не являющееся прогнозом или гарантией.",
+  objective: "Базовый ориентир для обсуждения и мониторинга. Не является гарантией будущей доходности.",
+  liquidity: "Доля активов в денежных средствах, депозитах и высоколиквидных инструментах. Используется для оценки краткосрочной гибкости и соблюдения мандата.",
+  riskLevel: "Управленческая оценка уровня риска на основе выбранного демонстрационного сценария. Детальные модели риска выходят за рамки MVP.",
+  mandateStatus: "Сводка предупреждений и нарушений относительно демонстрационного мандата."
 };
 
 let currentScenario = "watch";
@@ -109,9 +113,16 @@ function formatDate(dateStr) {
 }
 
 function calculatePortfolioStatus(data) {
-  if (data.mandate.hardBreaches > 0) return "Action Required";
-  if (data.mandate.warnings > 0 || data.portfolio.riskLevel === "Elevated") return "Watch";
-  return "Healthy";
+  if (data.mandate.hardBreaches > 0) return "Требует действий";
+  if (data.mandate.warnings > 0 || data.portfolio.riskLevel === "Повышенный") return "Внимание";
+  return "В норме";
+}
+
+function getStatusClass(status) {
+  if (status === "В норме" || status === "Healthy") return "status-healthy";
+  if (status === "Внимание" || status === "Watch") return "status-watch";
+  if (status === "Требует действий" || status === "Action Required") return "status-action";
+  return "status-neutral";
 }
 
 function getStatusClass(status) {
@@ -148,27 +159,25 @@ function logEvent(eventName, payload = {}) {
 }
 
 function getBadgeClass(status) {
-  switch (status.toLowerCase()) {
-    case "healthy": return "badge-healthy";
-    case "action required": return "badge-action";
-    default: return "badge-watch";
-  }
+  const normalized = status.toLowerCase();
+  if (normalized === "в норме" || normalized === "healthy") return "badge-healthy";
+  if (normalized === "требует действий" || normalized === "action required") return "badge-action";
+  return "badge-watch";
 }
 
 function getSeverityClass(severity) {
-  switch (severity.toLowerCase()) {
-    case "high": return "chip-high";
-    case "medium": return "chip-medium";
-    default: return "chip-low";
-  }
+  const normalized = severity.toLowerCase();
+  if (normalized === "high" || normalized === "высокий") return "chip-high";
+  if (normalized === "medium" || normalized === "средний") return "chip-medium";
+  return "chip-low";
 }
 
 function getAllocationClass(assetClass) {
   const normalized = assetClass.toLowerCase();
-  if (normalized.includes("ofz")) return "ofz";
-  if (normalized.includes("corporate")) return "corp";
-  if (normalized.includes("deposit")) return "deposits";
-  if (normalized.includes("cash")) return "cash";
+  if (normalized.includes("офз") || normalized.includes("ofz")) return "ofz";
+  if (normalized.includes("корпоративн") || normalized.includes("corporate")) return "corp";
+  if (normalized.includes("депозит") || normalized.includes("deposit")) return "deposits";
+  if (normalized.includes("денежн") || normalized.includes("cash")) return "cash";
   return "other";
 }
 
@@ -176,13 +185,13 @@ function renderHeader(data) {
   const header = document.getElementById("appHeader");
   header.innerHTML = `
     <div class="app-header-inner">
-      <div class="product-title" id="productTitle">TRINFICO Institutional Portfolio Cockpit</div>
+      <div class="product-title" id="productTitle">TRINFICO Панель управления портфелем</div>
       <div class="client-name">${escapeHtml(data.client.name)}</div>
       <div class="client-type">${escapeHtml(data.client.type)} · ${escapeHtml(data.client.mandate)}</div>
       <div class="meta-row">
-        <span>Valuation date: ${formatDate(data.dataStatus.valuationDate)}</span>
+        <span>Дата оценки: ${formatDate(data.dataStatus.valuationDate)}</span>
         <span class="separator"></span>
-        <span class="demo-label">Demo data</span>
+        <span class="demo-label">Демо-данные</span>
       </div>
     </div>
   `;
@@ -196,20 +205,20 @@ function renderStatusCard(data) {
 
   let statusText = STATUS_COPY[status] || STATUS_COPY["Healthy"];
   if (status === "Watch" && warnings > 0) {
-    statusText = `Portfolio remains within mandate. ${warnings} indicator${warnings !== 1 ? "s" : ""} require${warnings === 1 ? "s" : ""} monitoring before the next investment committee.`;
+    statusText = `Портфель остаётся в рамках мандата. ${warnings} показател${warnings === 1 ? "ь" : (warnings >= 2 && warnings <= 4 ? "я" : "ей")} требую${warnings === 1 ? "т" : "т"} мониторинга перед следующим инвестиционным комитетом.`;
   }
 
   section.innerHTML = `
     <article class="card status-card ${getStatusClass(status)}" aria-labelledby="statusHeading">
-      <div class="section-label" id="statusSectionLabel">Portfolio Status</div>
+      <div class="section-label" id="statusSectionLabel">Статус портфеля</div>
       <div class="status-badge ${getBadgeClass(status)}" role="status" aria-live="polite">${escapeHtml(status)}</div>
       <h1 id="statusHeading">${escapeHtml(getStatusHeading(status))}</h1>
       <p class="status-explanation">${escapeHtml(statusText)}</p>
-      <div class="warning-count" aria-label="${warnings} warnings, ${breaches} breaches">
-        ${warnings > 0 ? `${warnings} warning${warnings !== 1 ? "s" : ""}` : ""}
+      <div class="warning-count" aria-label="${warnings} предупреждений, ${breaches} нарушений">
+        ${warnings > 0 ? `${warnings} предупреждени${warnings === 1 ? "е" : (warnings >= 2 && warnings <= 4 ? "я" : "й")}` : ""}
         ${warnings > 0 && breaches > 0 ? " · " : ""}
-        ${breaches > 0 ? `${breaches} hard breach${breaches !== 1 ? "es" : ""}` : ""}
-        ${warnings === 0 && breaches === 0 ? "No warnings or breaches" : ""}
+        ${breaches > 0 ? `${breaches} нарушени${breaches === 1 ? "е" : (breaches >= 2 && breaches <= 4 ? "я" : "й")}` : ""}
+        ${warnings === 0 && breaches === 0 ? "Нет предупреждений или нарушений" : ""}
       </div>
     </article>
   `;
@@ -217,10 +226,10 @@ function renderStatusCard(data) {
 
 function getStatusHeading(status) {
   switch (status) {
-    case "Action Required": return "Portfolio requires attention.";
-    case "Watch": return "Portfolio remains within mandate.";
-    case "Healthy": return "Portfolio is healthy.";
-    default: return "Portfolio status";
+    case "Action Required": return "Портфель требует внимания";
+    case "Watch": return "Портфель в рамках мандата";
+    case "Healthy": return "Портфель в норме";
+    default: return "Статус портфеля";
   }
 }
 
@@ -230,25 +239,25 @@ function renderMandateSnapshot(data) {
 
   section.innerHTML = `
     <div class="card mandate-snapshot" aria-labelledby="mandateSectionLabel">
-      <div class="section-label" id="mandateSectionLabel">Mandate Snapshot</div>
+      <div class="section-label" id="mandateSectionLabel">Параметры мандата</div>
       <div class="mandate-row" role="listitem">
-        <span class="mandate-label">Objective</span>
+        <span class="mandate-label">Цель</span>
         <span class="mandate-value">${escapeHtml(ms.objective)}</span>
       </div>
       <div class="mandate-row" role="listitem">
-        <span class="mandate-label">Risk profile</span>
+        <span class="mandate-label">Риск-профиль</span>
         <span class="mandate-value">${escapeHtml(ms.riskProfile)}</span>
       </div>
       <div class="mandate-row" role="listitem">
-        <span class="mandate-label">Liquidity requirement</span>
+        <span class="mandate-label">Требование к ликвидности</span>
         <span class="mandate-value">${ms.liquidityRequirementPct}%+</span>
       </div>
       <div class="mandate-row" role="listitem">
-        <span class="mandate-label">Duration range</span>
-        <span class="mandate-value">${escapeHtml(ms.durationRangeYears)} years</span>
+        <span class="mandate-label">Дюрация</span>
+        <span class="mandate-value">${escapeHtml(ms.durationRangeYears)} лет</span>
       </div>
       <div class="mandate-row" role="listitem">
-        <span class="mandate-label">Credit quality</span>
+        <span class="mandate-label">Кредитное качество</span>
         <span class="mandate-value">${escapeHtml(ms.creditQualityRule)}</span>
       </div>
     </div>
@@ -259,18 +268,18 @@ function renderKPIGrid(data) {
   const section = document.getElementById("kpiSection");
   const p = data.portfolio;
   const kpis = [
-    { key: "returnYtd", label: "Return YTD", value: formatPercent(p.returnYtdPct), helper: `Annual target: ${p.objectivePct}%` },
-    { key: "objective", label: "Objective / Benchmark", value: formatPercent(p.objectivePct), helper: "Benchmark return" },
-    { key: "liquidity", label: "Liquidity Buffer", value: `${p.liquidityPct}%`, helper: `Required: ${data.mandateSnapshot.liquidityRequirementPct}%+` },
-    { key: "riskLevel", label: "Risk Level", value: escapeHtml(p.riskLevel), helper: escapeHtml(data.mandateSnapshot.riskProfile) },
-    { key: "mandateStatus", label: "Mandate Status", value: escapeHtml(data.mandate.status), helper: `${data.mandate.warnings > 0 ? `${data.mandate.warnings} warning${data.mandate.warnings !== 1 ? "s" : ""}` : "No warnings"}${data.mandate.warnings > 0 && data.mandate.hardBreaches > 0 ? " · " : ""}${data.mandate.hardBreaches > 0 ? `${data.mandate.hardBreaches} breach${data.mandate.hardBreaches !== 1 ? "es" : ""}` : ""}`, featured: true }
+    { key: "returnYtd", label: "Доходность YTD", value: formatPercent(p.returnYtdPct), helper: `Годовая цель: ${p.objectivePct}%` },
+    { key: "objective", label: "Цель / Бенчмарк", value: formatPercent(p.objectivePct), helper: "Доходность бенчмарка" },
+    { key: "liquidity", label: "Ликвидный буфер", value: `${p.liquidityPct}%`, helper: `Требуется: ${data.mandateSnapshot.liquidityRequirementPct}%+` },
+    { key: "riskLevel", label: "Уровень риска", value: escapeHtml(p.riskLevel), helper: escapeHtml(data.mandateSnapshot.riskProfile) },
+    { key: "mandateStatus", label: "Статус мандата", value: escapeHtml(data.mandate.status), helper: `${data.mandate.warnings > 0 ? `${data.mandate.warnings} предупреждени${data.mandate.warnings === 1 ? "е" : (data.mandate.warnings >= 2 && data.mandate.warnings <= 4 ? "я" : "й")}` : "Нет предупреждений"}${data.mandate.warnings > 0 && data.mandate.hardBreaches > 0 ? " · " : ""}${data.mandate.hardBreaches > 0 ? `${data.mandate.hardBreaches} нарушени${data.mandate.hardBreaches === 1 ? "е" : (data.mandate.hardBreaches >= 2 && data.mandate.hardBreaches <= 4 ? "я" : "й")}` : ""}`, featured: true }
   ];
 
   section.innerHTML = `
     <div class="kpi-grid" role="group" aria-labelledby="kpiSectionLabel">
-      <h2 id="kpiSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Key Performance Indicators</h2>
+      <h2 id="kpiSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Ключевые показатели</h2>
       ${kpis.map(kpi => `
-        <div class="kpi-card ${kpi.featured ? 'kpi-featured' : ''}" data-kpi="${kpi.key}" onclick="handleKpiTap('${kpi.key}')" onkeydown="handleKpiKeydown(event, '${kpi.key}')" role="button" tabindex="0" aria-expanded="${activeKpi === kpi.key ? 'true' : 'false'}" aria-label="${kpi.label}: ${kpi.value}. Tap for explanation.">
+        <div class="kpi-card ${kpi.featured ? 'kpi-featured' : ''}" data-kpi="${kpi.key}" onclick="handleKpiTap('${kpi.key}')" onkeydown="handleKpiKeydown(event, '${kpi.key}')" role="button" tabindex="0" aria-expanded="${activeKpi === kpi.key ? 'true' : 'false'}" aria-label="${kpi.label}: ${kpi.value}. Нажмите для пояснения.">
           <div class="kpi-label">${kpi.label}</div>
           <div class="kpi-value">${kpi.value}</div>
           <div class="kpi-helper">${kpi.helper}</div>
@@ -288,15 +297,15 @@ function renderAttentionPoints(data) {
   if (points.length === 0) {
     section.innerHTML = `
       <div class="card" aria-labelledby="attentionSectionLabel">
-        <div class="section-label" id="attentionSectionLabel">Attention Points</div>
-        <p class="status-explanation">No material attention points for the current scenario.</p>
+        <div class="section-label" id="attentionSectionLabel">Точки внимания</div>
+        <p class="status-explanation">Нет существенных точек внимания для текущего сценария.</p>
       </div>
     `;
     return;
   }
 
   section.innerHTML = `
-    <div class="section-label" id="attentionSectionLabel">Attention Points</div>
+    <div class="section-label" id="attentionSectionLabel">Точки внимания</div>
     ${points.map((point, i) => `
       <div class="attention-card">
         <button class="attention-toggle" aria-expanded="${expandedAttentionIndex === i ? 'true' : 'false'}" aria-controls="attentionDetail${i}" onclick="handleAttentionToggle(${i})">
@@ -305,13 +314,13 @@ function renderAttentionPoints(data) {
             <div class="attention-title">${escapeHtml(point.title)}</div>
             <span class="severity-chip ${getSeverityClass(point.severity)}">${escapeHtml(point.severity)}</span>
           </div>
-          <div class="attention-summary">Current: ${escapeHtml(point.current)}</div>
-          <div class="attention-reference">Reference: ${escapeHtml(point.reference)}</div>
+          <div class="attention-summary">Текущее: ${escapeHtml(point.current)}</div>
+          <div class="attention-reference">Ориентир: ${escapeHtml(point.reference)}</div>
         </button>
         ${expandedAttentionIndex === i ? `
           <div class="attention-detail" id="attentionDetail${i}" role="region">
             <p class="attention-explanation">${escapeHtml(point.explanation)}</p>
-            <p class="attention-discussion"><strong>Discussion:</strong> ${escapeHtml(point.discussionPoint)}</p>
+            <p class="attention-discussion"><strong>Обсуждение:</strong> ${escapeHtml(point.discussionPoint)}</p>
           </div>
         ` : ""}
       </div>
@@ -325,8 +334,8 @@ function renderDiscussionPoints(data) {
   if (!data.discussionPoints || data.discussionPoints.length === 0) {
     section.innerHTML = `
       <div class="card" aria-labelledby="discussionSectionLabel">
-        <div class="section-label" id="discussionSectionLabel">Proposed Discussion Points</div>
-        <p class="status-explanation">No additional discussion points for this scenario.</p>
+        <div class="section-label" id="discussionSectionLabel">Предлагаемые темы для обсуждения</div>
+        <p class="status-explanation">Нет дополнительных тем для обсуждения для этого сценария.</p>
       </div>
     `;
     return;
@@ -334,7 +343,7 @@ function renderDiscussionPoints(data) {
 
   section.innerHTML = `
     <div class="card" aria-labelledby="discussionSectionLabel">
-      <div class="section-label" id="discussionSectionLabel">Proposed Discussion Points</div>
+      <div class="section-label" id="discussionSectionLabel">Предлагаемые темы для обсуждения</div>
       <ul class="discussion-list" role="list">
         ${data.discussionPoints.map(dp => `<li role="listitem">${escapeHtml(dp)}</li>`).join("")}
       </ul>
@@ -349,9 +358,9 @@ function renderMemoCTA() {
 
   section.innerHTML = `
     <div class="card memo-cta" aria-labelledby="memoSectionLabel">
-      <h2 id="memoSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Committee Memo</h2>
-      <button class="button-primary" onclick="handleMemoGeneration()" aria-label="Generate Investment Committee Memo">Generate IC Memo</button>
-      <p class="memo-helper">Create a committee-ready summary from the current scenario.</p>
+      <h2 id="memoSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Мемо для инвесткома</h2>
+      <button class="button-primary" onclick="handleMemoGeneration()" aria-label="Сформировать мемо для инвестиционного комитета">Сформировать мемо для инвесткома</button>
+      <p class="memo-helper">Создайте готовое для комитета резюме по текущему сценарию.</p>
     </div>
   `;
 }
@@ -363,7 +372,7 @@ function renderAllocationSummary(data) {
 
   const segments = allocation.map(a => `
     <div class="allocation-segment ${getAllocationClass(a.assetClass)}"
-         style="flex: ${a.weightPct};"
+         style="flex: 0 0 ${a.weightPct}%;"
          title="${escapeHtml(a.assetClass)}: ${a.weightPct}%"
          role="img"
          aria-label="${escapeHtml(a.assetClass)}: ${a.weightPct}%"></div>
@@ -376,12 +385,12 @@ function renderAllocationSummary(data) {
     </div>
   `).join("");
 
-  const ariaLabel = `Allocation breakdown: ${allocation.map(a => `${a.assetClass} ${a.weightPct}%`).join(", ")}. Total: ${total}%`;
+  const ariaLabel = `Структура_allocation: ${allocation.map(a => `${a.assetClass} ${a.weightPct}%`).join(", ")}. Итого: ${total}%`;
 
   section.innerHTML = `
     <div class="card" aria-labelledby="allocationSectionLabel">
-      <h2 id="allocationSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Allocation Summary</h2>
-      <div class="section-label">Allocation Summary</div>
+      <h2 id="allocationSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Структура портфеля</h2>
+      <div class="section-label">Структура портфеля</div>
       <div class="allocation-bar-container">
         <div class="allocation-bar" role="img" aria-label="${escapeHtml(ariaLabel)}">${segments}</div>
         <div class="allocation-labels" aria-hidden="true">${labels}</div>
@@ -396,17 +405,17 @@ function renderDataStatus(data) {
 
   section.innerHTML = `
     <div class="data-status-block" aria-labelledby="dataStatusSectionLabel">
-      <div class="section-label" id="dataStatusSectionLabel">Data Status</div>
+      <div class="section-label" id="dataStatusSectionLabel">Статус данных</div>
       <div class="status-row">
-        <span class="status-key">Valuation date</span>
+        <span class="status-key">Дата оценки</span>
         <span class="status-value">${formatDate(data.dataStatus.valuationDate)}</span>
       </div>
       <div class="status-row">
-        <span class="status-key">Source</span>
+        <span class="status-key">Источник</span>
         <span class="status-value">${escapeHtml(data.dataStatus.source)}</span>
       </div>
       <div class="status-row">
-        <span class="status-key">Data confidence</span>
+        <span class="status-key">Достоверность</span>
         <span class="status-value">${escapeHtml(data.dataStatus.confidence)}</span>
       </div>
     </div>
@@ -418,27 +427,27 @@ function renderScenarioSwitcher() {
 
   section.innerHTML = `
     <div class="scenario-switcher" role="group" aria-labelledby="scenarioSectionLabel">
-      <h2 id="scenarioSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Scenario Selector</h2>
+      <h2 id="scenarioSectionLabel" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Выбор сценария</h2>
       <button class="scenario-chip ${currentScenario === "healthy" ? "active" : ""}"
               data-scenario="healthy"
               onclick="handleScenarioSwitch('healthy')"
               aria-pressed="${currentScenario === "healthy" ? "true" : "false"}">
         <span class="chip-indicator healthy" aria-hidden="true"></span>
-        Healthy
+        В норме
       </button>
       <button class="scenario-chip ${currentScenario === "watch" ? "active" : ""}"
               data-scenario="watch"
               onclick="handleScenarioSwitch('watch')"
               aria-pressed="${currentScenario === "watch" ? "true" : "false"}">
         <span class="chip-indicator watch" aria-hidden="true"></span>
-        Watch
+        Внимание
       </button>
       <button class="scenario-chip ${currentScenario === "action_required" ? "active" : ""}"
               data-scenario="action_required"
               onclick="handleScenarioSwitch('action_required')"
               aria-pressed="${currentScenario === "action_required" ? "true" : "false"}">
         <span class="chip-indicator action" aria-hidden="true"></span>
-        Action Required
+        Требует действий
       </button>
     </div>
   `;
@@ -449,7 +458,7 @@ function renderDisclaimer() {
 
   footer.innerHTML = `
     <div class="disclaimer-footer">
-      Demo prototype. All portfolio values are fictional. This screen is not an investment recommendation, offer, forecast or guarantee of future performance.
+      Демонстрационный прототип. Все значения портфеля являются вымышленными. Данный экран не является инвестиционной рекомендацией, офертой, прогнозом или гарантией будущей доходности.
     </div>
   `;
 }
@@ -519,27 +528,27 @@ function generateIcMemo(data) {
   const attentionPoints = data.attentionPoints.slice(0, 3);
   const discussionPoints = data.discussionPoints || [];
 
-  let memo = `Investment Committee Brief\nClient: ${data.client.name}\nMandate: ${data.client.mandate}\nValuation Date: ${formatDate(data.dataStatus.valuationDate)}\n\nPortfolio Status: ${status}\n${statusSummary}\n\nKey Attention Points:\n`;
+  let memo = `Мемо для инвестиционного комитета\nКлиент: ${data.client.name}\nМандат: ${data.client.mandate}\nДата оценки: ${formatDate(data.dataStatus.valuationDate)}\n\nСтатус портфеля: ${status}\n${statusSummary}\n\nКлючевые точки внимания:\n`;
 
   if (attentionPoints.length === 0 || status === "Healthy") {
-    memo += "No material attention points are highlighted for the current scenario.\n";
+    memo += "Нет существенных точек внимания для текущего сценария.\n";
   } else {
     attentionPoints.forEach((point, i) => {
       memo += `${i + 1}. ${point.title}\n`;
     });
   }
 
-  memo += "\nProposed Discussion Points:\n";
+  memo += "\nПредлагаемые темы для обсуждения:\n";
 
   if (discussionPoints.length === 0) {
-    memo += "- No additional discussion points for this scenario.\n";
+    memo += "- Нет дополнительных тем для обсуждения для этого сценария.\n";
   } else {
     discussionPoints.forEach(dp => {
       memo += `- ${dp}\n`;
     });
   }
 
-  memo += "\nNote: This memo is generated from fictional demo data and is not an investment recommendation.";
+  memo += "\nПримечание: Данное мемо сформировано на основе демонстрационных данных и не является инвестиционной рекомендацией.";
 
   return memo;
 }
@@ -548,14 +557,14 @@ function getStatusSummary(data) {
   const status = calculatePortfolioStatus(data);
 
   if (status === "Healthy") {
-    return "Portfolio is aligned with the current mandate. No material deviations are highlighted for committee attention.";
+    return "Портфель соответствует текущему мандату. Существенных отклонений, требующих внимания комитета, не выявлено.";
   }
 
   if (status === "Watch") {
-    return `Portfolio remains within mandate. ${data.mandate.warnings} indicator${data.mandate.warnings !== 1 ? "s" : ""} require${data.mandate.warnings === 1 ? "s" : ""} monitoring before the next investment committee.`;
+    return `Портфель остаётся в рамках мандата. ${data.mandate.warnings} показател${data.mandate.warnings === 1 ? "ь" : (data.mandate.warnings >= 2 && data.mandate.warnings <= 4 ? "я" : "ей")} требую${data.mandate.warnings === 1 ? "т" : "т"} мониторинга перед следующим инвестиционным комитетом.`;
   }
 
-  return "One mandate limit requires immediate review. A focused discussion should be prepared for the next committee meeting.";
+  return "Одно из ограничений мандата требует немедленного пересмотра. Необходимо подготовить обсуждение для следующего заседания комитета.";
 }
 
 function showMemo(text) {
@@ -567,13 +576,13 @@ function showMemo(text) {
     <div class="memo-backdrop" onclick="handleMemoClose()" aria-hidden="true"></div>
     <div class="memo-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="memoDialogTitle">
       <div class="memo-header">
-        <span class="memo-title" id="memoDialogTitle">IC Memo Preview</span>
-        <button class="memo-close-btn" onclick="handleMemoClose()" aria-label="Close memo">&times;</button>
+        <span class="memo-title" id="memoDialogTitle">Предпросмотр мемо для инвесткома</span>
+        <button class="memo-close-btn" onclick="handleMemoClose()" aria-label="Закрыть мемо">&times;</button>
       </div>
       <div class="memo-content"><pre>${escapeHtml(memoText)}</pre></div>
       <div class="memo-actions">
-        <button class="button-secondary" onclick="handleMemoCopy()" aria-label="Copy memo text to clipboard">Copy Memo</button>
-        <button class="button-tertiary" onclick="handleMemoClose()">Close</button>
+        <button class="button-secondary" onclick="handleMemoCopy()" aria-label="Скопировать текст мемо в буфер обмена">Скопировать мемо</button>
+        <button class="button-tertiary" onclick="handleMemoClose()">Закрыть</button>
       </div>
     </div>
   `;
@@ -602,7 +611,7 @@ function showCopyConfirmation() {
   const btn = document.querySelector(".button-secondary");
   if (btn) {
     const original = btn.textContent;
-    btn.textContent = "Memo copied";
+    btn.textContent = "Мемо скопировано";
     btn.classList.add("copy-success");
     setTimeout(() => {
       btn.textContent = original;
@@ -615,9 +624,9 @@ function showCopyFallback() {
   logEvent("copy_memo_fallback", { scenario: currentData.scenario, status: currentData.mandate.status });
   const btn = document.querySelector(".button-secondary");
   if (btn) {
-    btn.textContent = "Copy is not available in this browser. Please select the memo text manually.";
+    btn.textContent = "Копирование недоступно в этом браузере. Пожалуйста, выделите текст мемо вручную.";
     setTimeout(() => {
-      btn.textContent = "Copy Memo";
+      btn.textContent = "Скопировать мемо";
     }, 3000);
   }
 }

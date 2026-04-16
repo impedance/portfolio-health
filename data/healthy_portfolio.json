@@ -1,22 +1,22 @@
 {
   "scenario": "healthy",
   "client": {
-    "name": "Pension Fund Alpha",
-    "type": "NPF / Pension Reserve",
-    "mandate": "Conservative Fixed Income Mandate"
+    "name": "Пенсионный фонд «Альфа»",
+    "type": "НПФ / Пенсионные резервы",
+    "mandate": "Консервативный мандат на управление фиксированным доходом"
   },
   "dataStatus": {
     "valuationDate": "2026-04-16",
     "updatedAt": "2026-04-16T10:30:00+03:00",
-    "source": "Mock portfolio report",
-    "confidence": "Demo data"
+    "source": "Имитация отчёта по портфелю",
+    "confidence": "Демо-данные"
   },
   "mandateSnapshot": {
-    "objective": "Capital preservation + stable income",
-    "riskProfile": "Conservative",
+    "objective": "Сохранение капитала + стабильный доход",
+    "riskProfile": "Консервативный",
     "liquidityRequirementPct": 15,
-    "durationRangeYears": "2.0–3.5",
-    "creditQualityRule": "Approved investment-grade issuers"
+    "durationRangeYears": "2,0–3,5",
+    "creditQualityRule": "Утверждённые эмитенты инвестиционного уровня"
   },
   "portfolio": {
     "aumRub": 12500000000,
@@ -24,32 +24,32 @@
     "objectivePct": 9.0,
     "liquidityPct": 17.5,
     "durationYears": 3.1,
-    "riskLevel": "Low"
+    "riskLevel": "Низкий"
   },
   "mandate": {
-    "status": "Healthy",
+    "status": "В норме",
     "warnings": 0,
     "hardBreaches": 0
   },
   "allocation": [
-    { "assetClass": "OFZ", "weightPct": 45 },
-    { "assetClass": "Corporate Bonds", "weightPct": 28 },
-    { "assetClass": "Deposits", "weightPct": 16 },
-    { "assetClass": "Cash", "weightPct": 8 },
-    { "assetClass": "Other", "weightPct": 3 }
+    { "assetClass": "ОФЗ", "weightPct": 45 },
+    { "assetClass": "Корпоративные облигации", "weightPct": 28 },
+    { "assetClass": "Депозиты", "weightPct": 16 },
+    { "assetClass": "Денежные средства", "weightPct": 8 },
+    { "assetClass": "Прочее", "weightPct": 3 }
   ],
   "attentionPoints": [
     {
-      "title": "Liquidity buffer review scheduled",
-      "severity": "Low",
-      "current": "17.5% liquid assets",
-      "reference": "Mandate minimum: 15%",
-      "explanation": "Liquidity position remains comfortable above minimum threshold.",
-      "discussionPoint": "Continue routine monitoring of cash positions."
+      "title": "Запланирован пересмотр ликвидного буфера",
+      "severity": "Низкий",
+      "current": "17,5% ликвидных активов",
+      "reference": "Минимум мандата: 15%",
+      "explanation": "Позиция по ликвидности остаётся комфортной выше минимального порога.",
+      "discussionPoint": "Продолжить регулярный мониторинг денежных позиций."
     }
   ],
   "discussionPoints": [
-    "Review current duration positioning at next quarterly committee meeting.",
-    "Monitor market conditions for potential rebalancing opportunities."
+    "Пересмотреть текущую позицию по дюрации на следующем ежеквартальном заседании комитета.",
+    "Мониторить рыночные условия для потенциальных возможностей ребалансировки."
   ]
 }

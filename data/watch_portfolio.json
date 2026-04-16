@@ -1,22 +1,22 @@
 {
   "scenario": "watch",
   "client": {
-    "name": "Sample Pension Fund",
-    "type": "NPF / Pension Reserve",
-    "mandate": "Conservative Fixed Income Mandate"
+    "name": "Пенсионный фонд «Пример»",
+    "type": "НПФ / Пенсионные резервы",
+    "mandate": "Консервативный мандат на управление фиксированным доходом"
   },
   "dataStatus": {
     "valuationDate": "2026-04-16",
     "updatedAt": "2026-04-16T10:30:00+03:00",
-    "source": "Mock portfolio report",
-    "confidence": "Demo data"
+    "source": "Имитация отчёта по портфелю",
+    "confidence": "Демо-данные"
   },
   "mandateSnapshot": {
-    "objective": "Capital preservation + stable income",
-    "riskProfile": "Conservative",
+    "objective": "Сохранение капитала + стабильный доход",
+    "riskProfile": "Консервативный",
     "liquidityRequirementPct": 15,
-    "durationRangeYears": "2.0–3.5",
-    "creditQualityRule": "Approved investment-grade issuers"
+    "durationRangeYears": "2,0–3,5",
+    "creditQualityRule": "Утверждённые эмитенты инвестиционного уровня"
   },
   "portfolio": {
     "aumRub": 12500000000,
@@ -24,48 +24,48 @@
     "objectivePct": 9.0,
     "liquidityPct": 14.2,
     "durationYears": 3.8,
-    "riskLevel": "Moderate"
+    "riskLevel": "Умеренный"
   },
   "mandate": {
-    "status": "Watch",
+    "status": "Внимание",
     "warnings": 2,
     "hardBreaches": 0
   },
   "allocation": [
-    { "assetClass": "OFZ", "weightPct": 42 },
-    { "assetClass": "Corporate Bonds", "weightPct": 31 },
-    { "assetClass": "Deposits", "weightPct": 15 },
-    { "assetClass": "Cash", "weightPct": 7 },
-    { "assetClass": "Other", "weightPct": 5 }
+    { "assetClass": "ОФЗ", "weightPct": 42 },
+    { "assetClass": "Корпоративные облигации", "weightPct": 31 },
+    { "assetClass": "Депозиты", "weightPct": 15 },
+    { "assetClass": "Денежные средства", "weightPct": 7 },
+    { "assetClass": "Прочее", "weightPct": 5 }
   ],
   "attentionPoints": [
     {
-      "title": "Duration above mandate range",
-      "severity": "Medium",
-      "current": "3.8 years",
-      "reference": "Mandate range: 2.0–3.5 years",
-      "explanation": "Portfolio duration has increased due to exposure to longer fixed-income instruments.",
-      "discussionPoint": "Review long-duration exposure and prepare a rebalancing scenario."
+      "title": "Дюрация выше диапазона мандата",
+      "severity": "Средний",
+      "current": "3,8 года",
+      "reference": "Диапазон мандата: 2,0–3,5 года",
+      "explanation": "Дюрация портфеля увеличилась из-за экспозиции к более длинным инструментам с фиксированным доходом.",
+      "discussionPoint": "Пересмотреть экспозицию к длинным дюрациям и подготовить сценарий ребалансировки."
     },
     {
-      "title": "Liquidity below target threshold",
-      "severity": "Medium",
-      "current": "14.2%",
-      "reference": "Mandate target: 15%",
-      "explanation": "Liquidity position has drifted slightly below the recommended level.",
-      "discussionPoint": "Discuss cash position management at next review."
+      "title": "Ликвидность ниже целевого уровня",
+      "severity": "Средний",
+      "current": "14,2%",
+      "reference": "Целевой уровень мандата: 15%",
+      "explanation": "Позиция по ликвидности незначительно снизилась относительно рекомендуемого уровня.",
+      "discussionPoint": "Обсудить управление денежной позицией на следующем обзоре."
     },
     {
-      "title": "Return lagging objective",
-      "severity": "Low",
-      "current": "8.4% YTD",
-      "reference": "Objective: 9.0%",
-      "explanation": "Portfolio return is tracking below the annual objective.",
-      "discussionPoint": "Monitor performance trajectory and prepare analysis for committee discussion."
+      "title": "Доходность отстаёт от цели",
+      "severity": "Низкий",
+      "current": "8,4% YTD",
+      "reference": "Цель: 9,0%",
+      "explanation": "Доходность портфеля отслеживается ниже годовой цели.",
+      "discussionPoint": "Мониторить траекторию доходности и подготовить анализ для обсуждения на комитете."
     }
   ],
   "discussionPoints": [
-    "Review long-duration exposure before the next investment committee.",
-    "Prepare scenario analysis for potential duration reduction."
+    "Пересмотреть экспозицию к длинным дюрациям перед следующим инвестиционным комитетом.",
+    "Подготовить сценарный анализ для потенциального сокращения дюрации."
   ]
 }

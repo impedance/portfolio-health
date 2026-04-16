@@ -1,22 +1,22 @@
 {
   "scenario": "action_required",
   "client": {
-    "name": "Regional Pension Fund Beta",
-    "type": "NPF / Pension Reserve",
-    "mandate": "Conservative Fixed Income Mandate"
+    "name": "Региональный пенсионный фонд «Бета»",
+    "type": "НПФ / Пенсионные резервы",
+    "mandate": "Консервативный мандат на управление фиксированным доходом"
   },
   "dataStatus": {
     "valuationDate": "2026-04-16",
     "updatedAt": "2026-04-16T10:30:00+03:00",
-    "source": "Mock portfolio report",
-    "confidence": "Demo data"
+    "source": "Имитация отчёта по портфелю",
+    "confidence": "Демо-данные"
   },
   "mandateSnapshot": {
-    "objective": "Capital preservation + stable income",
-    "riskProfile": "Conservative",
+    "objective": "Сохранение капитала + стабильный доход",
+    "riskProfile": "Консервативный",
     "liquidityRequirementPct": 15,
-    "durationRangeYears": "2.0–3.5",
-    "creditQualityRule": "Approved investment-grade issuers"
+    "durationRangeYears": "2,0–3,5",
+    "creditQualityRule": "Утверждённые эмитенты инвестиционного уровня"
   },
   "portfolio": {
     "aumRub": 12500000000,
@@ -24,49 +24,49 @@
     "objectivePct": 9.0,
     "liquidityPct": 9.8,
     "durationYears": 4.4,
-    "riskLevel": "Elevated"
+    "riskLevel": "Повышенный"
   },
   "mandate": {
-    "status": "Action Required",
+    "status": "Требует действий",
     "warnings": 2,
     "hardBreaches": 1
   },
   "allocation": [
-    { "assetClass": "OFZ", "weightPct": 38 },
-    { "assetClass": "Corporate Bonds", "weightPct": 35 },
-    { "assetClass": "Deposits", "weightPct": 12 },
-    { "assetClass": "Cash", "weightPct": 6 },
-    { "assetClass": "Other", "weightPct": 9 }
+    { "assetClass": "ОФЗ", "weightPct": 38 },
+    { "assetClass": "Корпоративные облигации", "weightPct": 35 },
+    { "assetClass": "Депозиты", "weightPct": 12 },
+    { "assetClass": "Денежные средства", "weightPct": 6 },
+    { "assetClass": "Прочее", "weightPct": 9 }
   ],
   "attentionPoints": [
     {
-      "title": "HARD BREACH: Liquidity below mandatory minimum",
-      "severity": "High",
-      "current": "9.8%",
-      "reference": "Mandate minimum: 15%",
-      "explanation": "Liquidity position has fallen below the mandatory minimum threshold, constituting a hard mandate breach.",
-      "discussionPoint": "Immediate review required: prepare emergency rebalancing proposal for committee discussion."
+      "title": "НАРУШЕНИЕ: Ликвидность ниже обязательного минимума",
+      "severity": "Высокий",
+      "current": "9,8%",
+      "reference": "Минимум мандата: 15%",
+      "explanation": "Позиция по ликвидности опустилась ниже обязательного минимального порога, что является жёстким нарушением мандата.",
+      "discussionPoint": "Требуется немедленный пересмотр: подготовить предложение по экстренной ребалансировке для обсуждения на комитете."
     },
     {
-      "title": "Duration significantly exceeds range",
-      "severity": "High",
-      "current": "4.4 years",
-      "reference": "Mandate range: 2.0–3.5 years",
-      "explanation": "Portfolio duration is materially above the approved range, creating elevated interest rate risk.",
-      "discussionPoint": "Prepare duration reduction plan and present at emergency review session."
+      "title": "Дюрация значительно превышает диапазон",
+      "severity": "Высокий",
+      "current": "4,4 года",
+      "reference": "Диапазон мандата: 2,0–3,5 года",
+      "explanation": "Дюрация портфеля существенно выше утверждённого диапазона, создавая повышенный процентный риск.",
+      "discussionPoint": "Подготовить план сокращения дюрации и представить на заседании экстренного обзора."
     },
     {
-      "title": "Performance gap widening",
-      "severity": "Medium",
-      "current": "7.6% YTD",
-      "reference": "Objective: 9.0%",
-      "explanation": "Portfolio underperformance is increasing relative to annual objective.",
-      "discussionPoint": "Review positioning and prepare strategic alternatives for committee review."
+      "title": "Разрыв в доходности расширяется",
+      "severity": "Средний",
+      "current": "7,6% YTD",
+      "reference": "Цель: 9,0%",
+      "explanation": "Отставание по доходности портфеля относительно годовой цели увеличивается.",
+      "discussionPoint": "Пересмотреть позиционирование и подготовить стратегические альтернативы для обзора на комитете."
     }
   ],
   "discussionPoints": [
-    "Emergency review required: liquidity position has breached mandate minimum.",
-    "Prepare comprehensive rebalancing proposal for immediate committee discussion.",
-    "Review and document risk mitigation measures taken."
+    "Требуется экстренный пересмотр: позиция по ликвидности нарушила минимум мандата.",
+    "Подготовить комплексное предложение по ребалансировке для немедленного обсуждения на комитете.",
+    "Пересмотреть и задокументировать принятые меры по снижению риска."
   ]
 }
