@@ -1,0 +1,55 @@
+{
+  "scenario": "healthy",
+  "client": {
+    "name": "Пенсионный фонд «Альфа»",
+    "type": "НПФ / Пенсионные резервы",
+    "mandate": "Консервативный мандат на управление фиксированным доходом"
+  },
+  "dataStatus": {
+    "valuationDate": "2026-04-16",
+    "updatedAt": "2026-04-16T10:30:00+03:00",
+    "source": "Имитация отчёта по портфелю",
+    "confidence": "Демо-данные"
+  },
+  "mandateSnapshot": {
+    "objective": "Сохранение капитала + стабильный доход",
+    "riskProfile": "Консервативный",
+    "liquidityRequirementPct": 15,
+    "durationRangeYears": "2,0–3,5",
+    "creditQualityRule": "Утверждённые эмитенты инвестиционного уровня"
+  },
+  "portfolio": {
+    "aumRub": 12500000000,
+    "returnYtdPct": 9.2,
+    "objectivePct": 9.0,
+    "liquidityPct": 17.5,
+    "durationYears": 3.1,
+    "riskLevel": "Низкий"
+  },
+  "mandate": {
+    "status": "В норме",
+    "warnings": 0,
+    "hardBreaches": 0
+  },
+  "allocation": [
+    { "assetClass": "ОФЗ", "weightPct": 45 },
+    { "assetClass": "Корпоративные облигации", "weightPct": 28 },
+    { "assetClass": "Депозиты", "weightPct": 16 },
+    { "assetClass": "Денежные средства", "weightPct": 8 },
+    { "assetClass": "Прочее", "weightPct": 3 }
+  ],
+  "attentionPoints": [
+    {
+      "title": "Запланирован пересмотр ликвидного буфера",
+      "severity": "Низкий",
+      "current": "17,5% ликвидных активов",
+      "reference": "Минимум мандата: 15%",
+      "explanation": "Позиция по ликвидности остаётся комфортной выше минимального порога.",
+      "discussionPoint": "Продолжить регулярный мониторинг денежных позиций."
+    }
+  ],
+  "discussionPoints": [
+    "Пересмотреть текущую позицию по дюрации на следующем ежеквартальном заседании комитета.",
+    "Мониторить рыночные условия для потенциальных возможностей ребалансировки."
+  ]
+}
