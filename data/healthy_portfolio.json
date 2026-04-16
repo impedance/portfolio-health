@@ -1,0 +1,55 @@
+{
+  "scenario": "healthy",
+  "client": {
+    "name": "Pension Fund Alpha",
+    "type": "NPF / Pension Reserve",
+    "mandate": "Conservative Fixed Income Mandate"
+  },
+  "dataStatus": {
+    "valuationDate": "2026-04-16",
+    "updatedAt": "2026-04-16T10:30:00+03:00",
+    "source": "Mock portfolio report",
+    "confidence": "Demo data"
+  },
+  "mandateSnapshot": {
+    "objective": "Capital preservation + stable income",
+    "riskProfile": "Conservative",
+    "liquidityRequirementPct": 15,
+    "durationRangeYears": "2.0–3.5",
+    "creditQualityRule": "Approved investment-grade issuers"
+  },
+  "portfolio": {
+    "aumRub": 12500000000,
+    "returnYtdPct": 9.2,
+    "objectivePct": 9.0,
+    "liquidityPct": 17.5,
+    "durationYears": 3.1,
+    "riskLevel": "Low"
+  },
+  "mandate": {
+    "status": "Healthy",
+    "warnings": 0,
+    "hardBreaches": 0
+  },
+  "allocation": [
+    { "assetClass": "OFZ", "weightPct": 45 },
+    { "assetClass": "Corporate Bonds", "weightPct": 28 },
+    { "assetClass": "Deposits", "weightPct": 16 },
+    { "assetClass": "Cash", "weightPct": 8 },
+    { "assetClass": "Other", "weightPct": 3 }
+  ],
+  "attentionPoints": [
+    {
+      "title": "Liquidity buffer review scheduled",
+      "severity": "Low",
+      "current": "17.5% liquid assets",
+      "reference": "Mandate minimum: 15%",
+      "explanation": "Liquidity position remains comfortable above minimum threshold.",
+      "discussionPoint": "Continue routine monitoring of cash positions."
+    }
+  ],
+  "discussionPoints": [
+    "Review current duration positioning at next quarterly committee meeting.",
+    "Monitor market conditions for potential rebalancing opportunities."
+  ]
+}
